@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nanje .H VoiceOver offers professional voice-over services, audio notes production, and typing services to make learning and communication engaging.">
+    <meta name="keywords" content="voice-over, audio notes, typing services, educational audio, narrations, ads voiceover">
+    <title>Nanje .H VoiceOver - Engaging Audio Services</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- AOS for Animations -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gold-gradient: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            --dark-gradient: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            
+            --primary-color: #667eea;
+            --secondary-color: #f093fb;
+            --accent-color: #4facfe;
+            --gold-color: #fdcb6e;
+            --text-primary: #2c3e50;
+            --text-secondary: #74b9ff;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9ff;
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            
+            --shadow-light: 0 8px 32px rgba(31, 38, 135, 0.15);
+            --shadow-medium: 0 12px 48px rgba(31, 38, 135, 0.25);
+            --shadow-heavy: 0 20px 80px rgba(31, 38, 135, 0.35);
+        }
+
+        [data-theme="dark"] {
+            --text-primary: #ffffff;
+            --text-secondary: #a0a9c0;
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --glass-bg: rgba(13, 17, 23, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        /* Glassmorphism Utility */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-gradient);
+            border-radius: 4px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: transparent;
+            padding: 1rem 0;
+            transition: all 0.4s ease;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .navbar.scrolled {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 0.5rem 0;
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-link {
+            color: var(--text-primary) !important;
+            font-weight: 600;
+            margin: 0 0.5rem;
+            padding: 0.5rem 1rem !important;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-gradient);
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+
+        .nav-link:hover::before {
+            left: 0;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="80" r="1" fill="rgba(255,255,255,0.05)"/><circle cx="40" cy="60" r="1.5" fill="rgba(255,255,255,0.08)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero .lead {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 3rem;
+            max-width: 600px;
+        }
+
+        /* Floating Elements */
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: floatShape 15s ease-in-out infinite;
+        }
+
+        .floating-shape:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            width: 80px;
+            height: 80px;
+            background: var(--secondary-gradient);
+            animation-delay: 0s;
+        }
+
+        .floating-shape:nth-child(2) {
+            top: 60%;
+            right: 15%;
+            width: 120px;
+            height: 120px;
+            background: var(--accent-gradient);
+            animation-delay: -5s;
+        }
+
+        .floating-shape:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            width: 60px;
+            height: 60px;
+            background: var(--gold-gradient);
+            animation-delay: -10s;
+        }
+
+        @keyframes floatShape {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-30px) rotate(120deg); }
+            66% { transform: translateY(-15px) rotate(240deg); }
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: var(--secondary-gradient);
+            border: none;
+            border-radius: 50px;
+            padding: 1rem 2.5rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: all 0.8s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: var(--shadow-heavy);
+            color: white;
+        }
+
+        /* Ripple Effect */
+        .btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Section Styling */
+        section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--accent-gradient);
+            border-radius: 2px;
+        }
+
+        /* Cards */
+        .service-card, .portfolio-card, .blog-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary-gradient);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: all 0.4s ease;
+        }
+
+        .service-icon i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* Portfolio Section */
+        .portfolio-card {
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .portfolio-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: all 0.4s ease;
+        }
+
+        .portfolio-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Pricing Cards */
+        .pricing-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .pricing-header {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .pricing-header h4 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-header h2 {
+            font-size: 3rem;
+            font-weight: 900;
+        }
+
+        /* Audio Player Styling */
+        .audio-sample {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.4s ease;
+        }
+
+        .audio-sample:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .audio-sample audio {
+            width: 100%;
+            height: 60px;
+            border-radius: 15px;
+        }
+
+        /* Contact Form */
+        .form-control {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            color: var(--text-primary);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-gradient);
+            color: white;
+            padding: 4rem 0 2rem;
+            position: relative;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            width: 60px;
+            height: 60px;
+            align-items: center;
+            justify-content: center;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            color: white;
+            margin: 0 0.5rem;
+            transition: all 0.4s ease;
+            text-decoration: none;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-5px) scale(1.1);
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        /* Dark Mode Toggle */
+        .dark-mode-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: var(--primary-gradient);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: var(--shadow-medium);
+            z-index: 1000;
+        }
+
+        .dark-mode-toggle:hover {
+            transform: scale(1.1) rotate(180deg);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        /* Step Numbers */
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: 900;
+            margin: 0 auto 1.5rem;
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* Testimonials */
+        .testimonial {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .testimonial:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .testimonial::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 2rem;
+            font-size: 4rem;
+            color: var(--primary-color);
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Accordion */
+        .accordion-button {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            font-weight: 600;
+            border-radius: 15px !important;
+            margin-bottom: 1rem;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 4rem 1rem;
+                text-align: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .service-card, .portfolio-card, .blog-card {
+                padding: 2rem;
+            }
+            
+            .pricing-card.featured {
+                transform: none;
+                margin-top: 2rem;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 0.8s ease;
+        }
+
+        .loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Floating Shapes -->
+    <div class="floating-shape"></div>
+    <div class="floating-shape"></div>
+    <div class="floating-shape"></div>
+
+    <!-- Dark Mode Toggle -->
+    <button class="dark-mode-toggle" onclick="toggleDarkMode()">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#home">Nanje .H VoiceOver</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#blog">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content" data-aos="fade-up">
+                    <h1>Welcome to Nanje .H VoiceOver</h1>
+                    <p class="lead">Delivering crystal-clear, warm, and engaging voice services for advertisements, narrations, educational content, and explainer videos. We transform written content into compelling audio experiences.</p>
+                    <a href="#contact" class="btn btn-primary btn-lg">Request a Quote</a>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                    <div class="hero-image text-center">
+                        <div class="glass" style="padding: 3rem; border-radius: 30px;">
+                            <i class="fas fa-microphone-alt" style="font-size: 8rem; color: rgba(255,255,255,0.8);"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" style="background: var(--bg-secondary);">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">About Us</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="about-content">
+                        <p class="fs-5" style="color: var(--text-secondary); margin-bottom: 2rem;">Nanje .H VoiceOver is a creative audio-based service dedicated to making learning and communication more engaging. We specialize in custom voice-over recordings, educational audio notes, and professional typing services.</p>
+                        <p style="margin-bottom: 3rem;">Our mission is to deliver high-quality, relatable audio solutions that resonate with audiences worldwide, transforming the way people consume and interact with content.</p>
+                        
+                        <h4 style="margin-bottom: 2rem; color: var(--primary-color);">What Our Clients Say</h4>
+                        
+                        <div class="testimonial" data-aos="fade-up">
+                            <p class="fs-5">"Amazing voice-over work! The quality and professionalism exceeded our expectations. Made our advertisement come alive."</p>
+                            <div class="text-end">
+                                <strong style="color: var(--primary-color);">- Marketing Director, Creative Agency</strong>
+                            </div>
+                        </div>
+                        
+                        <div class="testimonial" data-aos="fade-up" data-aos-delay="100">
+                            <p class="fs-5">"The audio notes service is a game-changer! Perfect for studying on the go. Highly recommend to all students!"</p>
+                            <div class="text-end">
+                                <strong style="color: var(--primary-color);">- University Student</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="about-image text-center">
+                        <div class="glass" style="padding: 3rem;">
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=400" alt="About Us" class="img-fluid rounded-4 shadow-lg">
+                        </div>
+                        
+                        <h4 style="margin: 3rem 0 2rem; color: var(--primary-color);">Trusted by Leading Brands</h4>
+                        <div class="row justify-content-center">
+                            <div class="col-4">
+                                <div class="glass client-logo" style="padding: 1rem; margin: 0.5rem;">
+                                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=60" alt="Client 1" class="img-fluid">
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="glass client-logo" style="padding: 1rem; margin: 0.5rem;">
+                                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=60" alt="Client 2" class="img-fluid">
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="glass client-logo" style="padding: 1rem; margin: 0.5rem;">
+                                    <img src="https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=60" alt="Client 3" class="img-fluid">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Our Services</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-microphone"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">Professional Voice-over</h5>
+                        <p>High-quality recordings for advertisements, narrations, educational content, explainer videos, and corporate presentations with crystal-clear audio.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-headphones"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">Audio Notes Production</h5>
+                        <p>Transform written class notes, study materials, and documents into clear, easy-to-listen audio content perfect for mobile learning.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-keyboard"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">Professional Typing</h5>
+                        <p>Fast, accurate document typing and transcription services for academic papers, business documents, and content creation needs.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How It Works -->
+            <div class="mt-5">
+                <h3 class="text-center mb-5" style="color: var(--primary-color); font-size: 2.5rem;">How It Works</h3>
+                <div class="row text-center">
+                    <div class="col-md-4" data-aos="zoom-in">
+                        <div class="step-number">1</div>
+                        <h5 class="fw-bold">Submit Your Request</h5>
+                        <p>Contact us with your project details, requirements, and preferred timeline.</p>
+                    </div>
+                    <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="step-number">2</div>
+                        <h5 class="fw-bold">Get Custom Quote</h5>
+                        <p>Receive a tailored quote with timeline and revision options within 24 hours.</p>
+                    </div>
+                    <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="step-number">3</div>
+                        <h5 class="fw-bold">Receive Excellence</h5>
+                        <p>Get your high-quality deliverable with complimentary revisions included.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing Plans -->
+            <div class="mt-5">
+                <h3 class="text-center mb-5" style="color: var(--primary-color); font-size: 2.5rem;">Pricing Plans</h3>
+                <div class="row">
+                    <div class="col-lg-4" data-aos="fade-up">
+                        <div class="pricing-card">
+                            <div class="pricing-header">
+                                <h4>Basic</h4>
+                                <h2>$50</h2>
+                                <p>Perfect for short projects</p>
+                            </div>
+                            <div class="card-body p-4">
+                                <ul class="list-unstyled mb-4">
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Up to 2 minutes voice-over</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Basic audio editing</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> 1 revision included</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> 48-hour delivery</li>
+                                </ul>
+                                <div class="text-center">
+                                    <a href="#contact" class="btn btn-primary">Get Started</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="pricing-card featured">
+                            <div class="pricing-header" style="background: var(--secondary-gradient);">
+                                <h4>Standard</h4>
+                                <h2>$100</h2>
+                                <p>Most popular choice</p>
+                            </div>
+                            <div class="card-body p-4">
+                                <ul class="list-unstyled mb-4">
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Up to 5 minutes voice-over</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Professional editing</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> 3 revisions included</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> 24-hour delivery</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Background music</li>
+                                </ul>
+                                <div class="text-center">
+                                    <a href="#contact" class="btn btn-primary">Get Started</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="pricing-card">
+                            <div class="pricing-header">
+                                <h4>Premium</h4>
+                                <h2>$200+</h2>
+                                <p>Custom enterprise solution</p>
+                            </div>
+                            <div class="card-body p-4">
+                                <ul class="list-unstyled mb-4">
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Unlimited length</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Studio-quality production</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Unlimited revisions</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Same-day delivery</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Custom licensing</li>
+                                </ul>
+                                <div class="text-center">
+                                    <a href="#contact" class="btn btn-primary">Get Started</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" style="background: var(--bg-secondary); position: relative;">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Portfolio & Samples</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                    <div class="portfolio-card">
+                        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Ad Campaign">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold">Premium Ad Campaign</h5>
+                            <p>Engaging voice-over for luxury brand advertisement with emotional storytelling.</p>
+                            <small class="text-muted">Commercial • 60 seconds</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="portfolio-card">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Educational Audio">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold">Educational Audio Series</h5>
+                            <p>Converting university lecture notes into digestible audio format for students.</p>
+                            <small class="text-muted">Educational • 15 episodes</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="portfolio-card">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Corporate Project">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold">Corporate Training Module</h5>
+                            <p>Professional narration for employee onboarding and training materials.</p>
+                            <small class="text-muted">Corporate • 45 minutes</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Audio Samples -->
+            <div class="mt-5">
+                <h3 class="text-center mb-5" style="color: var(--primary-color); font-size: 2.5rem;">Listen to Our Work</h3>
+                <div class="row">
+                    <div class="col-lg-6" data-aos="fade-right">
+                        <div class="audio-sample">
+                            <h5 class="fw-bold mb-3">
+                                <i class="fas fa-play-circle me-2" style="color: var(--primary-color);"></i>
+                                Commercial Voice-over Sample
+                            </h5>
+                            <p class="mb-3">Premium advertisement narration with engaging tone and professional delivery.</p>
+                            <audio controls style="width: 100%; height: 50px;">
+                                <source src="placeholder-commercial-sample.mp3" type="audio/mpeg">
+                                Your browser does not support the audio element.
+                            </audio>
+                        </div>
+                    </div>
+                    <div class="col-lg-6" data-aos="fade-left">
+                        <div class="audio-sample">
+                            <h5 class="fw-bold mb-3">
+                                <i class="fas fa-headphones me-2" style="color: var(--secondary-color);"></i>
+                                Educational Audio Note
+                            </h5>
+                            <p class="mb-3">Clear, structured audio conversion of academic content for easy learning.</p>
+                            <audio controls style="width: 100%; height: 50px;">
+                                <source src="placeholder-educational-sample.mp3" type="audio/mpeg">
+                                Your browser does not support the audio element.
+                            </audio>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Blog & Insights</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                    <div class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=250" class="card-img-top rounded-top-4" alt="Voice-over Tips">
+                        <div class="card-body">
+                            <h5 class="fw-bold">5 Secrets to Captivating Voice-over</h5>
+                            <p>Discover the techniques that make narrations truly engaging and memorable for your audience.</p>
+                            <small class="text-muted">
+                                <i class="fas fa-calendar me-1"></i> January 15, 2025
+                                <span class="mx-2">•</span>
+                                <i class="fas fa-clock me-1"></i> 5 min read
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=250" class="card-img-top rounded-top-4" alt="Audio Learning">
+                        <div class="card-body">
+                            <h5 class="fw-bold">The Science of Audio Learning</h5>
+                            <p>Why audio notes are revolutionizing education and how they enhance retention and comprehension.</p>
+                            <small class="text-muted">
+                                <i class="fas fa-calendar me-1"></i> January 10, 2025
+                                <span class="mx-2">•</span>
+                                <i class="fas fa-clock me-1"></i> 7 min read
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=250" class="card-img-top rounded-top-4" alt="Content Creation">
+                        <div class="card-body">
+                            <h5 class="fw-bold">Content Creation Best Practices</h5>
+                            <p>Streamline your document workflow with professional typing services and quality standards.</p>
+                            <small class="text-muted">
+                                <i class="fas fa-calendar me-1"></i> January 5, 2025
+                                <span class="mx-2">•</span>
+                                <i class="fas fa-clock me-1"></i> 4 min read
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background: var(--bg-secondary);">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Get in Touch</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="glass" style="padding: 3rem; border-radius: 30px;" data-aos="fade-up">
+                        <form action="mailto:nanjeh.voiceover@gmail.com" method="post" enctype="text/plain">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-4">
+                                        <label for="name" class="form-label fw-bold">Full Name *</label>
+                                        <input type="text" class="form-control" id="name" name="name" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-4">
+                                        <label for="email" class="form-label fw-bold">Email Address *</label>
+                                        <input type="email" class="form-control" id="email" name="email" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-4">
+                                        <label for="service" class="form-label fw-bold">Service Needed</label>
+                                        <select class="form-control" id="service" name="service">
+                                            <option value="">Select a service</option>
+                                            <option value="voice-over">Voice-over Recording</option>
+                                            <option value="audio-notes">Audio Notes Production</option>
+                                            <option value="typing">Professional Typing</option>
+                                            <option value="custom">Custom Project</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-4">
+                                        <label for="budget" class="form-label fw-bold">Budget Range</label>
+                                        <select class="form-control" id="budget" name="budget">
+                                            <option value="">Select budget</option>
+                                            <option value="under-50">Under $50</option>
+                                            <option value="50-100">$50 - $100</option>
+                                            <option value="100-200">$100 - $200</option>
+                                            <option value="200-plus">$200+</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label for="message" class="form-label fw-bold">Project Details *</label>
+                                <textarea class="form-control" id="message" name="message" rows="6" placeholder="Please describe your project, timeline, and any specific requirements..." required></textarea>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-paper-plane me-2"></i>Send Request
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div class="row mt-5">
+                        <div class="col-md-4 text-center mb-4" data-aos="fade-up">
+                            <div class="glass" style="padding: 2rem;">
+                                <div class="service-icon mx-auto mb-3" style="width: 60px; height: 60px;">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <h6 class="fw-bold">Email</h6>
+                                <p><a href="mailto:nanjeh.voiceover@gmail.com">nanjeh.voiceover@gmail.com</a></p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-center mb-4" data-aos="fade-up" data-aos-delay="100">
+                            <div class="glass" style="padding: 2rem;">
+                                <div class="service-icon mx-auto mb-3" style="width: 60px; height: 60px; background: var(--secondary-gradient);">
+                                    <i class="fab fa-whatsapp"></i>
+                                </div>
+                                <h6 class="fw-bold">WhatsApp</h6>
+                                <p><a href="tel:+237673050941">+237 673 050 941</a></p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-center mb-4" data-aos="fade-up" data-aos-delay="200">
+                            <div class="glass" style="padding: 2rem;">
+                                <div class="service-icon mx-auto mb-3" style="width: 60px; height: 60px; background: var(--accent-gradient);">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <h6 class="fw-bold">Response Time</h6>
+                                <p>Within 24 hours</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Section -->
+                    <div class="mt-5">
+                        <h3 class="text-center mb-4" style="color: var(--primary-color); font-size: 2rem;">Frequently Asked Questions</h3>
+                        <div class="accordion" id="faqAccordion">
+                            <div class="accordion-item mb-3" data-aos="fade-up">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                        What types of voice-over services do you offer?
+                                    </button>
+                                </h2>
+                                <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        We provide comprehensive voice-over services including commercial advertisements, educational content, corporate narrations, explainer videos, audiobook recordings, and custom projects tailored to your specific needs.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item mb-3" data-aos="fade-up" data-aos-delay="100">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                        How long does it take to produce audio notes?
+                                    </button>
+                                </h2>
+                                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Audio note production typically takes 1-3 business days depending on the length and complexity of your content. Rush orders can be accommodated for an additional fee with same-day or next-day delivery.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item mb-3" data-aos="fade-up" data-aos-delay="200">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                        Do you provide revisions for completed work?
+                                    </button>
+                                </h2>
+                                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Yes! All our service packages include revisions. Basic plans include 1 revision, Standard plans include 3 revisions, and Premium plans offer unlimited revisions to ensure your complete satisfaction.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item mb-3" data-aos="fade-up" data-aos-delay="300">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                        What file formats do you deliver?
+                                    </button>
+                                </h2>
+                                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        We deliver high-quality audio in multiple formats including MP3, WAV, and AIFF. For typing services, we provide documents in Word, PDF, or your preferred format. All files are optimized for their intended use.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold mb-3">Nanje .H VoiceOver</h5>
+                    <p>Professional audio services that transform your content into engaging experiences. Quality, reliability, and creativity in every project.</p>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="fw-bold mb-3">Services</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#services" style="color: rgba(255,255,255,0.8); text-decoration: none;">Voice-over</a></li>
+                        <li><a href="#services" style="color: rgba(255,255,255,0.8); text-decoration: none;">Audio Notes</a></li>
+                        <li><a href="#services" style="color: rgba(255,255,255,0.8); text-decoration: none;">Typing Services</a></li>
+                        <li><a href="#services" style="color: rgba(255,255,255,0.8); text-decoration: none;">Custom Projects</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="fw-bold mb-3">Company</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#about" style="color: rgba(255,255,255,0.8); text-decoration: none;">About Us</a></li>
+                        <li><a href="#portfolio" style="color: rgba(255,255,255,0.8); text-decoration: none;">Portfolio</a></li>
+                        <li><a href="#blog" style="color: rgba(255,255,255,0.8); text-decoration: none;">Blog</a></li>
+                        <li><a href="#contact" style="color: rgba(255,255,255,0.8); text-decoration: none;">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h6 class="fw-bold mb-3">Connect With Us</h6>
+                    <div class="social-icons mb-3">
+                        <a href="https://www.fb.com/l/6lp1kJRRR" target="_blank" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/invites/contact/?igsh=pwtn9du4t3u2&utm_content=i67yq5y" target="_blank" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@audionotes6?_t=ZM-8yBeqpF2Uru&_r=1" target="_blank" aria-label="TikTok">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="mailto:nanjeh.voiceover@gmail.com" aria-label="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                    <p style="font-size: 0.9rem; color: rgba(255,255,255,0.8);">
+                        Ready to transform your content? <br>
+                        <strong>Email:</strong> nanjeh.voiceover@gmail.com<br>
+                        <strong>WhatsApp:</strong> +237 673 050 941
+                    </p>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.2); margin: 3rem 0 2rem;">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p style="margin: 0; color: rgba(255,255,255,0.8);">&copy; 2025 Nanje .H VoiceOver. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p style="margin: 0; color: rgba(255,255,255,0.8);">
+                        Made with <i class="fas fa-heart" style="color: #ff6b6b;"></i> for audio excellence
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({ 
+            duration: 1000, 
+            once: true,
+            offset: 50
+        });
+
+        // Loading screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelector('.loading-overlay').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Navbar scroll effect
+        let lastScrollTop = 0;
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const navbar = document.querySelector('.navbar');
+            
+            if (scrollTop > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            // Hide/show navbar on scroll
+            if (scrollTop > lastScrollTop && scrollTop > 500) {
+                navbar.style.transform = 'translateY(-100%)';
+            } else {
+                navbar.style.transform = 'translateY(0)';
+            }
+            lastScrollTop = scrollTop;
+        });
+
+        // Dark mode toggle
+        function toggleDarkMode() {
+            const root = document.documentElement;
+            const currentTheme = root.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? null : 'dark';
+            if (newTheme) {
+                root.setAttribute('data-theme', newTheme);
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                root.removeAttribute('data-theme');
+                localStorage.setItem('darkMode', 'disabled');
+            }
+            const icon = document.querySelector('.dark-mode-toggle i');
+            icon.className = newTheme ? 'fas fa-sun' : 'fas fa-moon';
+        }
+
+        // Check for saved dark mode preference
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.querySelector('.dark-mode-toggle i').className = 'fas fa-sun';
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Form enhancement
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            const service = document.getElementById('service').value;
+            const budget = document.getElementById('budget').value;
+
+            if (!name || !email || !message) {
+                e.preventDefault();
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            // Update mailto with form data
+            const subject = encodeURIComponent(`New ${service || 'Project'} Request from ${name}`);
+            const body = encodeURIComponent(`
+Name: ${name}
+Email: ${email}
+Service: ${service || 'Not specified'}
+Budget: ${budget || 'Not specified'}
+
+Message:
+${message}
+
+---
+Sent from Nanje .H VoiceOver website contact form.
+            `);
+            
+            this.action = `mailto:nanjeh.voiceover@gmail.com?subject=${subject}&body=${body}`;
+        });
+
+        // Add loading states to buttons
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function() {
+                if (this.type === 'submit') {
+                    this.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Sending...';
+                    this.disabled = true;
+                }
+            });
+        });
+
+        // Parallax effect for floating shapes
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const shapes = document.querySelectorAll('.floating-shape');
+            
+            shapes.forEach((shape, index) => {
+                const rate = scrolled * -0.5 * (index + 1);
+                shape.style.transform = `translate3d(0, ${rate}px, 0)`;
+            });
+        });
+
+        // Enhanced hover effects
+        document.querySelectorAll('.service-card, .portfolio-card, .blog-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Add ripple effect to buttons
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+                ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+                ripple.classList.add('ripple');
+                this.appendChild(ripple);
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+    </script>
+</body>
+</html>
